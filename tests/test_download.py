@@ -14,7 +14,7 @@ def app_env(tmp_path, monkeypatch):
     get_settings.cache_clear()
     monkeypatch.setenv("COLLECTION_PATH", str(tmp_path))
     monkeypatch.setenv("ZOTERO_LOCAL_URL", "http://127.0.0.1:23119")
-    monkeypatch.setenv("ZOTERO_LIBRARY_ID", "12345")
+    monkeypatch.setenv("ZOTERO_LIBRARY_ID", "")
     yield tmp_path
     get_settings.cache_clear()
 
@@ -97,7 +97,7 @@ def test_path_traversal_blocked(tmp_path, monkeypatch):
     """Path traversal в filename блокируется."""
     get_settings.cache_clear()
     monkeypatch.setenv("COLLECTION_PATH", str(tmp_path))
-    monkeypatch.setenv("ZOTERO_LIBRARY_ID", "12345")
+    monkeypatch.setenv("ZOTERO_LIBRARY_ID", "")
 
     mock_client = MagicMock()
     node = make_download_node(mock_client)
@@ -105,6 +105,25 @@ def test_path_traversal_blocked(tmp_path, monkeypatch):
         item_key="ABC123",
         filename="../../evil.pdf",
         collection_path="",
+        source_path=Path("/some/source.pdf"),
+    )
+    with pytest.raises(ValueError, match="Path traversal"):
+        node(state)
+    get_settings.cache_clear()
+
+
+def test_collection_name_traversal_blocked(tmp_path, monkeypatch):
+    """Path traversal в collection name блокируется."""
+    get_settings.cache_clear()
+    monkeypatch.setenv("COLLECTION_PATH", str(tmp_path))
+    monkeypatch.setenv("ZOTERO_LIBRARY_ID", "")
+
+    mock_client = MagicMock()
+    node = make_download_node(mock_client)
+    state = PdfDownloadState(
+        item_key="ABC123",
+        filename="test.pdf",
+        collection_path="../../evil",
         source_path=Path("/some/source.pdf"),
     )
     with pytest.raises(ValueError, match="Path traversal"):
@@ -130,3 +149,22 @@ def test_download_error_status(tmp_path):
     assert result.status == "error"
     assert result.error is not None
     assert "network error" in result.error
+
+
+def test_filename_with_subdirectory_blocked(tmp_path, monkeypatch):
+    """Filename с поддиректорией блокируется."""
+    get_settings.cache_clear()
+    monkeypatch.setenv("COLLECTION_PATH", str(tmp_path))
+    monkeypatch.setenv("ZOTERO_LIBRARY_ID", "")
+
+    mock_client = MagicMock()
+    node = make_download_node(mock_client)
+    state = PdfDownloadState(
+        item_key="ABC123",
+        filename="subdir/test.pdf",
+        collection_path="TestCollection",
+        source_path=Path("/some/source.pdf"),
+    )
+    with pytest.raises(ValueError, match="Path traversal"):
+        node(state)
+    get_settings.cache_clear()

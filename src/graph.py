@@ -1,4 +1,4 @@
-from pathlib import Path  # noqa: TC003 - needed at runtime for Pydantic
+from pathlib import Path, PurePath
 from typing import TYPE_CHECKING, Literal
 
 from langgraph.graph import END, START, StateGraph
@@ -37,6 +37,9 @@ def make_download_node(client: ZoteroClient) -> Callable[[PdfDownloadState], Pdf
             target_dir = (base / state.item_key).resolve()
         if not target_dir.is_relative_to(base.resolve()):
             msg = f"Path traversal detected: {target_dir}"
+            raise ValueError(msg)
+        if PurePath(state.filename).name != state.filename:
+            msg = f"Path traversal detected in filename: {state.filename}"
             raise ValueError(msg)
         target_file = target_dir / state.filename
         if not target_file.resolve().is_relative_to(target_dir.resolve()):

@@ -31,9 +31,10 @@ Environment variables (via `.env` or shell export):
 | Variable | Description |
 |---|---|
 | `ZOTERO_LOCAL_URL` | Local Zotero API URL (default: `http://127.0.0.1:23119`) |
-| `ZOTERO_LIBRARY_ID` | Zotero library ID |
+| `ZOTERO_LIBRARY_ID` | Zotero library ID (auto-discovered if empty) |
 | `ZOTERO_LIBRARY_TYPE` | Library type: `user` or `group` (default: `user`) |
 | `ZOTERO_LOCALE` | Locale for API responses (default: `en-US`) |
+| `COLLECTION_PATH` | Base directory for downloaded PDFs (default: `./data`) |
 | `OPENAI_API_KEY` | OpenAI API key |
 | `OPENAI_BASE_URL` | OpenAI API base URL |
 
@@ -56,4 +57,5 @@ make clean     # remove caches and artifacts
 
 ## Status
 
-Project is in scaffold stage — structure is created, pipeline implementation is in progress.
+Phase 1 complete — Zotero local API client with PDF download pipeline (84% test coverage).
+Phase 2 (PDF → Markdown conversion) is next.
