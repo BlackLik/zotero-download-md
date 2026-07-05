@@ -90,5 +90,5 @@ When the user requests a durable behavior change, record it here or in the relev
 
 | Path | Scope |
 |------|-------|
-| `src/AGENTS.md` | Application source — scaffold, no implementation yet |
+| `src/AGENTS.md` | Application source — modules, configuration via pydantic-settings |
 | `tests/AGENTS.md` | Test suite — pytest/asyncio, 80% coverage threshold |
