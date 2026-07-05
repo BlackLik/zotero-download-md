@@ -1,7 +1,7 @@
 .PHONY: test lint format typecheck check clean
 
 test:
-	uv run pytest
+	uv run pytest -m "not e2e"
 
 lint:
 	uv run ruff check .

@@ -1,9 +1,4 @@
-from loguru import logger
-
-
-def main() -> None:
-    logger.debug("Hello from zotero-download-md!")
-
+from src.app import run
 
 if __name__ == "__main__":
-    main()
+    run()

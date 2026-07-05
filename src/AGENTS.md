@@ -18,13 +18,17 @@ All production Python modules live here.
 
 | Field | Type | Default |
 |-------|------|---------|
-| `collection_path` | `Path` | `./data` |
-| `zotero_library_id` | `str \| None` | `None` |
-| `zotero_api_key` | `str \| None` | `None` |
-| `openai_api_key` | `str \| None` | `None` |
-| `openai_base_url` | `str \| None` | `None` |
+| `COLLECTION_PATH` | `Path` | `./data` |
+| `ZOTERO_LOCAL_URL` | `str` | `http://127.0.0.1:23119` |
+| `ZOTERO_LIBRARY_ID` | `str` | `""` |
+| `ZOTERO_LIBRARY_TYPE` | `Literal["user", "group"]` | `"user"` |
+| `ZOTERO_LOCALE` | `str` | `"en-US"` |
+| `OPENAI_API_KEY` | `str \| None` | `None` |
+| `OPENAI_BASE_URL` | `str \| None` | `None` |
 
 ## Work Guidance
+
+- LangGraph is used for the download pipeline to support future multi-step processing (PDF → Markdown conversion, LLM enrichment nodes)
 
 ## Verification
 

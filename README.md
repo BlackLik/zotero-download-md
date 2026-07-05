@@ -30,8 +30,10 @@ Environment variables (via `.env` or shell export):
 
 | Variable | Description |
 |---|---|
+| `ZOTERO_LOCAL_URL` | Local Zotero API URL (default: `http://127.0.0.1:23119`) |
 | `ZOTERO_LIBRARY_ID` | Zotero library ID |
-| `ZOTERO_API_KEY` | Zotero API key |
+| `ZOTERO_LIBRARY_TYPE` | Library type: `user` or `group` (default: `user`) |
+| `ZOTERO_LOCALE` | Locale for API responses (default: `en-US`) |
 | `OPENAI_API_KEY` | OpenAI API key |
 | `OPENAI_BASE_URL` | OpenAI API base URL |
 

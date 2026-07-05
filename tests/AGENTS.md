@@ -12,7 +12,7 @@ All test files live here. Naming convention: `test_*.py`.
 
 - Async tests by default (`asyncio_mode = "auto"`)
 - Coverage threshold: 80% (`--cov-fail-under=80`), measured against `src/`
-- Ruff ignores: `S`, `ANN`, `ARG001`, `SLF001`, `PLR2004` in test files
+- Ruff ignores: `S`, `ANN`, `ARG001`, `ARG002`, `SLF001`, `PLR2004`, `TRY003`, `EM101` in test files
 
 ## Work Guidance
 

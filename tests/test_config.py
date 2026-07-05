@@ -5,44 +5,47 @@ from src.config import Settings
 
 def test_default_collection_path():
     s = Settings()
-    assert s.collection_path == Path("./data")
+    assert Path("./data") == s.COLLECTION_PATH
 
 
 def test_collection_path_from_env(monkeypatch):
     monkeypatch.setenv("COLLECTION_PATH", "/custom/path")
     s = Settings()
-    assert s.collection_path == Path("/custom/path")
+    assert Path("/custom/path") == s.COLLECTION_PATH
 
 
 def test_default_zotero_fields():
     s = Settings()
-    assert s.zotero_library_id is None
-    assert s.zotero_api_key is None
+    assert s.ZOTERO_LOCAL_URL == "http://127.0.0.1:23119"
+    assert s.ZOTERO_LIBRARY_ID == ""
+    assert s.ZOTERO_LIBRARY_TYPE == "user"
 
 
 def test_default_openai_fields():
     s = Settings()
-    assert s.openai_api_key is None
-    assert s.openai_base_url is None
+    assert s.OPENAI_API_KEY is None
+    assert s.OPENAI_BASE_URL is None
 
 
 def test_zotero_fields_from_env(monkeypatch):
+    monkeypatch.setenv("ZOTERO_LOCAL_URL", "http://localhost:23119")
     monkeypatch.setenv("ZOTERO_LIBRARY_ID", "12345")
-    monkeypatch.setenv("ZOTERO_API_KEY", "test_key")
+    monkeypatch.setenv("ZOTERO_LIBRARY_TYPE", "group")
     s = Settings()
-    assert s.zotero_library_id == "12345"
-    assert s.zotero_api_key == "test_key"
+    assert s.ZOTERO_LOCAL_URL == "http://localhost:23119"
+    assert s.ZOTERO_LIBRARY_ID == "12345"
+    assert s.ZOTERO_LIBRARY_TYPE == "group"
 
 
 def test_openai_fields_from_env(monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
     monkeypatch.setenv("OPENAI_BASE_URL", "https://api.example.com")
     s = Settings()
-    assert s.openai_api_key == "sk-test"
-    assert s.openai_base_url == "https://api.example.com"
+    assert s.OPENAI_API_KEY == "sk-test"
+    assert s.OPENAI_BASE_URL == "https://api.example.com"
 
 
 def test_empty_env_value_becomes_none(monkeypatch):
-    monkeypatch.setenv("ZOTERO_API_KEY", "")
+    monkeypatch.setenv("OPENAI_API_KEY", "")
     s = Settings()
-    assert s.zotero_api_key is None
+    assert s.OPENAI_API_KEY is None
