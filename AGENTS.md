@@ -48,6 +48,7 @@ Update parent docs when parent-level structure, ownership, workflow, or child in
 - Verification must reflect an existing check; if no verification framework exists yet, leave it empty and update it when one exists
 
 Default section order:
+
 - Purpose
 - Ownership
 - Local Contracts
@@ -73,6 +74,11 @@ Default section order:
 4. Remove stale or contradictory text
 5. Run existing verification when relevant
 6. Report any docs intentionally left unchanged and why
+
+## Work Guidance
+
+- Use `make check` (lint + typecheck + test) before committing
+- All commands run via `uv run`; Makefile targets: `test`, `lint`, `format`, `typecheck`, `check`, `clean`
 
 ## User Preferences
 
