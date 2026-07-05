@@ -42,6 +42,16 @@ fixable = ["ALL"]
 quote-style = "double"
 
 [tool.ruff.lint.per-file-ignores]
+"conftest.py" = [
+    "S",
+    "ANN",
+    "ARG001",
+    "ARG002",
+    "SLF001",
+    "PLR2004",
+    "TRY003",
+    "EM101",
+]
 "test_*.py" = [
     "S",
     "ANN",

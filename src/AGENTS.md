@@ -26,9 +26,18 @@ All production Python modules live here.
 | `OPENAI_API_KEY` | `str \| None` | `None` |
 | `OPENAI_BASE_URL` | `str \| None` | `None` |
 
+### Graph pipeline — `src/graph.py`
+
+- Graph: `START → download_pdf → convert_to_markdown → END`
+- `make_download_node(client)` — copies PDF from Zotero source to collection path
+- `make_convert_node()` — converts PDF → Markdown via `markitdown.MarkItDown` (instantiated once in closure factory)
+- Convert skip-if-exists: `.md` file with `st_size > 0` is not overwritten
+- Empty conversion result (scanned PDF) → `md_status="error"`, no file written
+- Download error propagates: convert node sets `md_status="error"` without invoking MarkItDown
+
 ## Work Guidance
 
-- LangGraph is used for the download pipeline to support future multi-step processing (PDF → Markdown conversion, LLM enrichment nodes)
+- LangGraph pipeline: download PDF then convert to Markdown. Future nodes (LLM enrichment) will extend the graph.
 
 ## Verification
 

@@ -28,4 +28,9 @@ def run() -> None:
             source_path=pdf.source_path,
         )
         result = graph.invoke(initial_state.model_dump())
-        logger.info("  → {}: {}", result["status"], result.get("local_path", result.get("error", "")))
+        logger.info(
+            "  → download: {} ({}), markdown: {}",
+            result["status"],
+            result.get("local_path", result.get("error", "")),
+            result.get("md_status", "n/a"),
+        )
