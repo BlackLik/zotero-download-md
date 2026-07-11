@@ -10,7 +10,7 @@ _LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
 
 
 class Settings(BaseSettings):
-    model_config = {"env_ignore_empty": True}
+    model_config = {"env_file": ".env", "env_ignore_empty": True}
 
     COLLECTION_PATH: Path = Path("./data")
     ZOTERO_LOCAL_URL: str = "http://127.0.0.1:23119"
