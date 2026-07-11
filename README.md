@@ -47,11 +47,10 @@ uv run python main.py
 ## Development
 
 ```bash
-make check     # lint + typecheck + test
+make check     # lint + test
 make test      # tests with coverage
-make lint      # ruff check
+make lint      # ruff check + ty check
 make format    # ruff format
-make typecheck # ty check
 make clean     # remove caches and artifacts
 ```
 

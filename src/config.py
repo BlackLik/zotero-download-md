@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     ZOTERO_LOCALE: str = "en-US"
     OPENAI_API_KEY: str | None = None
     OPENAI_BASE_URL: str | None = None
+    LLM_MODEL: str = ""
+    LLM_PAGE_DPI: int = 150
 
     @model_validator(mode="after")
     def _validate_local_url(self) -> Settings:

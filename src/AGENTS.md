@@ -25,19 +25,21 @@ All production Python modules live here.
 | `ZOTERO_LOCALE` | `str` | `"en-US"` |
 | `OPENAI_API_KEY` | `str \| None` | `None` |
 | `OPENAI_BASE_URL` | `str \| None` | `None` |
+| `LLM_MODEL` | `str` | `""` |
+| `LLM_PAGE_DPI` | `int` | `150` |
 
 ### Graph pipeline — `src/graph.py`
 
-- Graph: `START → download_pdf → convert_to_markdown → END`
+- Graph: `START → download_pdf → split_pdf → conditional(cache_hit? END : convert_pages) → END`
 - `make_download_node(client)` — copies PDF from Zotero source to collection path
-- `make_convert_node()` — converts PDF → Markdown via `markitdown.MarkItDown` (instantiated once in closure factory)
-- Convert skip-if-exists: `.md` file with `st_size > 0` is not overwritten
-- Empty conversion result (scanned PDF) → `md_status="error"`, no file written
-- Download error propagates: convert node sets `md_status="error"` without invoking MarkItDown
+- `make_split_pdf_node()` — splits PDF into single-page PDFs in temp dir, checks cache
+- `make_convert_pages_node()` — async: renders each page to PNG, sends to LLM (OpenAI-compatible), appends to `.md` file
+- Cache: incremental — pages already converted are skipped via `src/cache.py` metadata
+- Download error → state is cascaded through pipeline with `md_status="error"`
 
 ## Work Guidance
 
-- LangGraph pipeline: download PDF then convert to Markdown. Future nodes (LLM enrichment) will extend the graph.
+- LangGraph pipeline: download → split → LLM convert. Async graph execution via `graph.ainvoke()` in `app.py`.
 
 ## Verification
 

@@ -1,3 +1,5 @@
+import asyncio
+
 from loguru import logger
 
 from src.graph import PdfDownloadState, build_graph
@@ -5,6 +7,10 @@ from src.zotero_client import ZoteroClient
 
 
 def run() -> None:
+    asyncio.run(_run_async())
+
+
+async def _run_async() -> None:
     client = ZoteroClient()
     try:
         library_id = client.ping()
@@ -27,7 +33,7 @@ def run() -> None:
             collection_path=pdf.collection_path,
             source_path=pdf.source_path,
         )
-        result = graph.invoke(initial_state.model_dump())
+        result = await graph.ainvoke(initial_state.model_dump())
         logger.info(
             "  → download: {} ({}), markdown: {}",
             result["status"],

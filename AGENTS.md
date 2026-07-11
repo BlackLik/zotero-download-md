@@ -77,7 +77,7 @@ Default section order:
 
 ## Work Guidance
 
-- Use `make check` (lint + typecheck + test) before committing
+- Use `make check` (lint + test) before committing
 - All commands run via `uv run`; Makefile targets: `test`, `lint`, `format`, `typecheck`, `check`, `clean`
 
 ## User Preferences
